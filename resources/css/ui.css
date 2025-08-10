@@ -1,0 +1,197 @@
+/**
+ * Laravel UI Package - Custom CSS
+ * 
+ * This file contains custom styles that complement Tailwind CSS
+ */
+
+/* Custom CSS Variables */
+:root {
+  --ui-primary-50: #eff6ff;
+  --ui-primary-100: #dbeafe;
+  --ui-primary-500: #3b82f6;
+  --ui-primary-600: #2563eb;
+  --ui-primary-700: #1d4ed8;
+  
+  --ui-gray-50: #f9fafb;
+  --ui-gray-100: #f3f4f6;
+  --ui-gray-200: #e5e7eb;
+  --ui-gray-300: #d1d5db;
+  --ui-gray-500: #6b7280;
+  --ui-gray-700: #374151;
+  --ui-gray-900: #111827;
+}
+
+/* Button Component Custom Styles */
+.ui-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.ui-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
+.ui-button:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+.ui-button-loading {
+  pointer-events: none;
+}
+
+/* Switch Component Custom Styles */
+.ui-switch-wrapper {
+  display: inline-block;
+}
+
+.ui-switch-track {
+  transition: background-color 0.2s ease-in-out;
+}
+
+.ui-switch-thumb {
+  transition: transform 0.2s ease-in-out;
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+}
+
+.ui-switch-input:checked + .ui-switch-track .ui-switch-thumb {
+  box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.15);
+}
+
+.ui-switch-input:focus + .ui-switch-track {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+/* Modal Component Custom Styles */
+.ui-modal {
+  backdrop-filter: blur(4px);
+}
+
+.ui-modal-backdrop {
+  transition: opacity 0.3s ease-in-out;
+}
+
+.ui-modal-content {
+  animation: ui-modal-slide-in 0.3s ease-out;
+}
+
+@keyframes ui-modal-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ui-modal.hidden .ui-modal-content {
+  animation: ui-modal-slide-out 0.2s ease-in;
+}
+
+@keyframes ui-modal-slide-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+}
+
+/* Card Component Custom Styles */
+.ui-card {
+  transition: all 0.2s ease-in-out;
+}
+
+.ui-card:hover {
+  transform: translateY(-1px);
+}
+
+.ui-card.elevated {
+  box-shadow: 
+    0 1px 3px 0 rgba(0, 0, 0, 0.1),
+    0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.ui-card.elevated:hover {
+  box-shadow: 
+    0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Utility Classes */
+.ui-animate-spin {
+  animation: ui-spin 1s linear infinite;
+}
+
+@keyframes ui-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ui-fade-in {
+  animation: ui-fade-in 0.3s ease-in-out;
+}
+
+@keyframes ui-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ui-slide-up {
+  animation: ui-slide-up 0.3s ease-out;
+}
+
+@keyframes ui-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ui-gray-50: #1f2937;
+    --ui-gray-100: #374151;
+    --ui-gray-200: #4b5563;
+    --ui-gray-300: #6b7280;
+    --ui-gray-500: #9ca3af;
+    --ui-gray-700: #d1d5db;
+    --ui-gray-900: #f9fafb;
+  }
+}
+
+/* Responsive helpers */
+@media (max-width: 640px) {
+  .ui-modal-content {
+    margin: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+  }
+}
